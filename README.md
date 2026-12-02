@@ -146,7 +146,7 @@ This is used instead of the PDF's single 70/15/15 split. With only 32 Decline pa
 
 ## Stage 2 · Preprocessing (classical DIP)
 
-Techniques from the project proposal (`download.pdf`). Each one is kept, adapted or dropped depending on whether it fits Option A + B.
+Techniques from the project proposal. Each one is kept, adapted or dropped depending on whether it fits Option A + B.
 
 | PDF section | Technique | Status | Why |
 |---|---|---|---|
@@ -179,7 +179,7 @@ Five variants are built for the ablations: `base`, `nolee`, `nomorph`, `noclahe`
 | ENL raw → after Lee | 44 → 222 | 42 → 215 |
 | SSI (below 1 means speckle was suppressed) | 0.86 | 0.84 |
 
-Example panels showing each step are in `outputs/kanha/stage2_preprocessing/examples/`.
+Running Stage 2 writes example panels showing each step.
 
 ### Stage 2b · Extended DIP features and figure gallery
 
@@ -244,7 +244,7 @@ Each run removes one component from FULL. All runs use the same folds and seeds.
 
 ## Stage 5 · Results
 
-`scripts/stage5_results.py` writes `outputs/kanha/stage5_results/results.md`. It contains:
+`scripts/stage5_results.py` writes a results summary for the dataset. It contains:
 
 - macro-F1 (main metric), Cohen's κ, accuracy and per-class F1: mean ± SD over seeds, plus the seed ensemble
 - exact McNemar tests of FULL against every run
@@ -258,7 +258,7 @@ Each run removes one component from FULL. All runs use the same folds and seeds.
 - Pooled out-of-fold predictions over 365 patches.
 - Mean ± SD over 3 seeds.
 - McNemar compares the seed-ensemble predictions of each run against FULL.
-- Full report: `outputs/kanha/stage5_results/results.md`.
+- Full tables: [FINAL_REPORT.md](FINAL_REPORT.md).
 
 | Run | Macro-F1 | κ | F1 decline / stable / growth | McNemar p vs FULL |
 |---|---|---|---|---|
@@ -352,7 +352,7 @@ The models see the same inputs as in Kanha (RGB, radar, terrain; no NIR), so the
 **Final results (Amazon)**
 - Pooled out-of-fold predictions over 550 patches, 5-fold spatial-block cross-validation with 10 km blocks.
 - Mean ± SD over 3 seeds. McNemar compares seed-ensemble predictions against FULL.
-- Full report: `outputs/amazon/stage5_results/results.md`.
+- Full tables: [FINAL_REPORT.md](FINAL_REPORT.md).
 
 | Run | Macro-F1 | κ | F1 decline / stable / growth | McNemar p vs FULL |
 |---|---|---|---|---|
@@ -416,7 +416,7 @@ python scripts/gee_build_dataset.py --config configs/amazon.yaml --project <eart
 - Each network run: about 10–20 minutes per seed. Nine networks × 3 seeds took about 4.5 hours on Kanha.
 - `run_all` does seed 0 of everything first and writes a first report, then the other seeds.
 - Finished runs are skipped, so the scripts can be restarted after an interruption.
-- Set `model.device: auto` in the config to train on a GPU (untested; see [HANDOFF.md](HANDOFF.md)).
+- Set `model.device: auto` in the config to train on a GPU (untested).
 
 ## Using another area
 
@@ -436,31 +436,33 @@ Set `s1.enabled: false` or `dem.enabled: false` if a sensor is missing.
 EcoDIP-Net/
 ├── README.md                 this file (method)
 ├── FINAL_REPORT.md           results of both experiments (generated)
-├── HANDOFF.md                state, the one command, rules, troubleshooting
-├── PROGRESS.md               history of the work
-├── WHAT_WE_ARE_DOING.md      plain-language overview
-├── plan.md                   planning notes and label discussion
-├── download.pdf              original proposal
+├── report.pdf                the same report as PDF
+├── EcoDIP-Net_3.pptx         presentation
+├── requirements.txt
 ├── configs/
 │   ├── kanha.yaml            Experiment 1
 │   ├── amazon.yaml           Experiment 2
 │   └── amazon_smoke.yaml     tiny test configuration
-├── dataset/kanha/, dataset/amazon/    raw S2, S1, DEM + patches.csv
 ├── src/ecodip/
 │   ├── io.py, labels.py, label_check.py, splits.py   Stage 1
 │   ├── dip.py, features.py                           Stage 2
 │   ├── dip_extra.py                                  Stage 2b
 │   ├── models.py, train.py, experiments.py           Stages 3–4
-│   └── evaluate.py                                   Stage 5
+│   ├── evaluate.py                                   Stage 5
+│   └── common.py                                     shared helpers
 ├── scripts/
 │   ├── run_project.py        everything, both datasets
 │   ├── run_all.py            everything, one dataset
 │   ├── stage1_input.py … stage6_extras.py
 │   ├── make_final_report.py
 │   └── gee_build_dataset.py, gee_dynamic_world.py    Google Earth Engine
-├── outputs/kanha/, outputs/amazon/    stage1_input … stage6_extras
-└── docs/README_design_v0.md  earlier design README
+├── docs/
+│   ├── summary_of_findings.md    summary section used by the report builder
+│   └── workflow.png              workflow diagram used in the report
+└── outputs/                      figures embedded in the report
 ```
+
+Datasets (`dataset/`) and intermediate outputs are not stored in the repository.
 
 ## Limitations
 

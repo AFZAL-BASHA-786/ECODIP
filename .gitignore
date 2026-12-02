@@ -14,7 +14,6 @@ __pycache__/
 .pytest_cache/
 .vscode/
 .idea/
-.claude/
 *.log
 *.aux
 *.toc
@@ -40,15 +39,6 @@ results/
 *.zip
 download.pdf
 FINAL_REPORT.html
-
-# Working notes and assistant instruction files are not part of the submission
-AGENTS.md
-CLAUDE.md
-HANDOFF.md
-PROGRESS.md
-WHAT_WE_ARE_DOING.md
-plan.md
-docs/README_design_v0.md
 
 # outputs/: only the figures used by the report are kept
 outputs/**

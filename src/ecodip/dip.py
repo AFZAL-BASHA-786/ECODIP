@@ -1,4 +1,4 @@
-"""Stage 2 - Classical DIP operations (taken from the project proposal, download.pdf, Sec. 3).
+"""Stage 2 - Classical DIP operations (taken from the project proposal, Sec. 3).
 
 All functions work on native-resolution arrays (no padding).
     Sec. 3.1  fixed reflectance scaling, CLAHE on CIELAB L*
