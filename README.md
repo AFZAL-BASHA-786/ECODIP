@@ -2,7 +2,13 @@
 
 **Classical digital image processing (DIP) and deep feature fusion for classifying forest change as Growth, Decline or Stable**
 
-Course project, Digital Image Processing, IIIT Hyderabad · Afzal Basha Shaik
+Course project, Digital Image Processing, IIIT Hyderabad
+
+| Team member | Roll number |
+|---|---|
+| Afzal Basha Shaik | 2025201097 |
+| Aringi Vinay Chaitanya | 2025201041 |
+| P. Sriram | 2025201074 |
 
 **Repository:** <https://github.com/AFZAL-BASHA-786/ECODIP>
 
