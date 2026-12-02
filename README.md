@@ -12,7 +12,7 @@ Course project, Digital Image Processing, IIIT Hyderabad
 
 **Repository:** <https://github.com/AFZAL-BASHA-786/ECODIP>
 
-> The results, with a summary of findings at the top, are in [FINAL_REPORT.md](FINAL_REPORT.md) (also as [report.pdf](report.pdf)). The slides are in `EcoDIP_Net_Presentation.pptx`. Datasets are not stored in this repository.
+> The results, with a summary of findings at the top, are in [FINAL_REPORT.md](FINAL_REPORT.md) (also as [report.pdf](report.pdf)). The slides are in `EcoDIP-Net_3.pptx`. Datasets are not stored in this repository.
 
 **Main results** (macro-F1; 0 is useless, 1 is perfect)
 
