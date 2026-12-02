@@ -4,7 +4,9 @@
 
 Course project, Digital Image Processing, IIIT Hyderabad · Afzal Basha Shaik
 
-> **Status (2026-11-17): complete.** Every run of both experiments has finished (15 of 15 settings each, 3 seeds). The results, with a summary of findings at the top, are in [FINAL_REPORT.md](FINAL_REPORT.md) (also as `report.pdf` and `FINAL_REPORT.html`). To reproduce everything: `python scripts/run_project.py`.
+**Repository:** <https://github.com/AFZAL-BASHA-786/ECODIP>
+
+> The results, with a summary of findings at the top, are in [FINAL_REPORT.md](FINAL_REPORT.md) (also as [report.pdf](report.pdf)). The slides are in `EcoDIP_Net_Presentation.pptx`. Datasets are not stored in this repository.
 
 **Main results** (macro-F1; 0 is useless, 1 is perfect)
 

@@ -141,6 +141,9 @@ add_text(s, ["Digital Image Processing Course Project"], 0.9, 3.5, 11.5, 0.7, si
 add_text(s, [("Afzal Basha Shaik", "(2025201097)"), ("Aringi Vinay Chaitanya", "(2025201041)"),
              ("P. Sriram", "(2025201074)")], 0.9, 4.5, 11.5, 1.8, size=22, bullet=False, space=6)
 
+link = add_text(s, ["Code: https://github.com/AFZAL-BASHA-786/ECODIP"], 0.9, 6.45, 11.5, 0.5, size=18, bullet=False)
+link.text_frame.paragraphs[0].runs[0].hyperlink.address = "https://github.com/AFZAL-BASHA-786/ECODIP"
+
 # ------------------------------------------------------------------ 2. problem
 s = new_slide("Problem Statement and Motivation")
 add_text(s, [

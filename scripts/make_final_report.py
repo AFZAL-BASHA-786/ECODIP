@@ -613,7 +613,8 @@ def main():
          "| Team member | Roll number |", "|---|---|",
          "| Afzal Basha Shaik | 2025201097 |",
          "| Aringi Vinay Chaitanya | 2025201041 |",
-         "| P. Sriram | 2025201074 |", ""]
+         "| P. Sriram | 2025201074 |", "",
+         "**Code repository:** [https://github.com/AFZAL-BASHA-786/ECODIP](https://github.com/AFZAL-BASHA-786/ECODIP)", ""]
     if not complete:
         r += ["> **Some training runs are missing**, so parts of this report are incomplete: "
               + "; ".join(f"{k}: {v}" for k, v in st["still missing"].items() if v != "nothing") + ".", ""]
@@ -652,6 +653,8 @@ def main():
           "within noise. The confidence intervals and McNemar tests show which differences can be trusted.",
           "- The two experiments use different label definitions and cannot be compared score for score.", "",
           "## How to reproduce", "",
+          "Code repository: [https://github.com/AFZAL-BASHA-786/ECODIP](https://github.com/AFZAL-BASHA-786/ECODIP). The datasets and intermediate outputs are not stored in the "
+          "repository; place the datasets under `dataset/` before running the pipeline.", "",
           "```", "pip install -r requirements.txt", "python scripts/run_project.py          # everything, restartable",
           "python scripts/make_final_report.py     # rebuild this report only", "```", "",
           "Per-dataset detail: `outputs/kanha/stage5_results/results.md`, "

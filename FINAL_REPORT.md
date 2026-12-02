@@ -8,6 +8,8 @@
 | Aringi Vinay Chaitanya | 2025201041 |
 | P. Sriram | 2025201074 |
 
+**Code repository:** [https://github.com/AFZAL-BASHA-786/ECODIP](https://github.com/AFZAL-BASHA-786/ECODIP)
+
 ## Summary of findings
 
 All scores are macro-F1: 0 is useless, 1 is perfect, and the three classes count equally.
@@ -665,6 +667,8 @@ Equal-weight average of the class probabilities of a random forest and of the fu
 - The two experiments use different label definitions and cannot be compared score for score.
 
 ## How to reproduce
+
+Code repository: [https://github.com/AFZAL-BASHA-786/ECODIP](https://github.com/AFZAL-BASHA-786/ECODIP). The datasets and intermediate outputs are not stored in the repository; place the datasets under `dataset/` before running the pipeline.
 
 ```
 pip install -r requirements.txt
