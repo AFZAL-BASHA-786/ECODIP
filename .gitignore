@@ -1,53 +1,77 @@
+# Hidden files and folders (the .gitignore itself is the one exception)
+.*
+!.gitignore
+._*
+.DS_Store
+
+# Environments, caches, logs, notebooks
 .venv/
+venv/
+env/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-.DS_Store
+.pytest_cache/
+.vscode/
+.idea/
+.claude/
+*.log
+*.aux
+*.toc
+*.out
+.env
 credentials.json
 token.json
 
-# Heavy rasters (too large for GitHub; keep locally)
-data/processed_images/
-!data/processed_images/.gitkeep
-data/evidence_masks/
-!data/evidence_masks/.gitkeep
-data/raw_tiffs/
-!data/raw_tiffs/.gitkeep
-data/drive_inbox/
-!data/drive_inbox/.gitkeep
-data/outcasts/
-data/pilot_reference/
+# Datasets, raw and processed data, model checkpoints
+data/
+dataset/
+results/
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.pkl
+*.tif
+*.tiff
 
-results/checkpoints/
-results/explain/panels/
-results/explain/*.png
-results/explain/*.pdf
-results/explain/*.html
+# Archives and stray deliverable copies
+*.zip
+download.pdf
+FINAL_REPORT.html
 
-# LaTeX build junk
-slides/*.aux
-slides/*.log
-slides/*.nav
-slides/*.out
-slides/*.snm
-slides/*.toc
+# Working notes and assistant instruction files are not part of the submission
+AGENTS.md
+CLAUDE.md
+HANDOFF.md
+PROGRESS.md
+WHAT_WE_ARE_DOING.md
+plan.md
+docs/README_design_v0.md
 
-# LaTeX build junk (report/, study_guide_v3/, old report at the root)
-*.aux
-*.lof
-*.lot
-*.toc
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-ecoexplain_vlm_report.log
-ecoexplain_vlm_report.out
-report/**/*.log
-report/**/*.out
-study_guide_v3/**/*.log
-
-# Archive that duplicates scripts/
-scripts.zip
-
-# Map boundaries (Natural Earth) and DEM cache for report figures; re-downloaded by make_v8_figures.py
-data/reference/
+# outputs/: only the figures used by the report are kept
+outputs/**
+!outputs/**/
+!outputs/amazon/stage1_input/dndvi_histogram.png
+!outputs/amazon/stage2_preprocessing/gallery/decline1_a0150_0187_1_contrast.png
+!outputs/amazon/stage2_preprocessing/gallery/decline1_a0150_0187_2_radar.png
+!outputs/amazon/stage2_preprocessing/gallery/decline1_a0150_0187_3_threshold_morphology.png
+!outputs/amazon/stage2_preprocessing/gallery/decline1_a0150_0187_4_edges_fft_texture.png
+!outputs/amazon/stage2_preprocessing/gallery/decline1_a0150_0187_5_two_dates.png
+!outputs/amazon/stage5_results/confusion_matrices.png
+!outputs/amazon/stage5_results/gradcam_examples.png
+!outputs/amazon/stage5_results/macro_f1_runs.png
+!outputs/amazon/stage6_extras/bootstrap_ci.png
+!outputs/amazon/stage6_extras/rf_feature_importance.png
+!outputs/kanha/stage1_input/dndvi_histogram.png
+!outputs/kanha/stage2_preprocessing/gallery/decline1_p05107_1_contrast.png
+!outputs/kanha/stage2_preprocessing/gallery/decline1_p05107_2_radar.png
+!outputs/kanha/stage2_preprocessing/gallery/decline1_p05107_3_threshold_morphology.png
+!outputs/kanha/stage2_preprocessing/gallery/decline1_p05107_4_edges_fft_texture.png
+!outputs/kanha/stage2_preprocessing/gallery/decline1_p05107_5_two_dates.png
+!outputs/kanha/stage5_results/confusion_matrices.png
+!outputs/kanha/stage5_results/gradcam_examples.png
+!outputs/kanha/stage5_results/macro_f1_runs.png
+!outputs/kanha/stage6_extras/bootstrap_ci.png
+!outputs/kanha/stage6_extras/rf_feature_importance.png

@@ -1,0 +1,69 @@
+# EcoDIP-Net configuration for Kanha Tiger Reserve.
+# To run on another area: copy this file, change the paths/dates/bands, keep the same folder layout.
+
+name: kanha
+data_root: dataset/kanha          # contains s2/, s1/, dem/, patches.csv
+out_root: outputs/kanha           # every stage writes here
+
+dates:
+  T0: "2022-01-01/2022-02-27"
+  T1: "2023-01-01/2023-02-27"
+
+s2:
+  scale: 10000                    # stored value / scale = surface reflectance
+  bands: [B2, B3, B4, B5, B6, B7, B8, B8A, B11, B12]
+  label_bands: {red: B4, nir: B8} # used ONLY to compute the label (Option A)
+  model_bands: {red: B4, green: B3, blue: B2}   # the only optical bands the model sees
+
+s1:
+  enabled: true
+  bands: [VV, VH]                 # stored in dB
+
+dem:
+  enabled: true
+  bands: [elevation, slope, aspect]
+  nodata: -32768
+
+patch:
+  min_area_fraction: 0.4          # drop patches smaller than 40% of the median patch area
+
+labels:                           # Option A: automatic proxy labels
+  index: ndvi
+  k_mad: 1.0                      # threshold = median-adjusted dNDVI beyond +/- k * MAD
+  sensitivity_k: [0.75, 1.25]     # threshold-sensitivity check (Stage 5)
+  classes: [decline, stable, growth]
+
+split:                            # spatial-block cross-validation
+  block_km: 5                     # 5 km x 5 km blocks (PDF Sec. 5.1)
+  n_folds: 5
+  val_fraction: 0.15              # carved from training blocks of each fold
+  seed: 42
+
+dip:
+  vmax: 0.22                      # PDF Eq. 1, fixed reflectance scaling
+  clahe: {clip_limit: 2.0, grid: 8}            # PDF Sec. 3.1
+  lee: {window: 5, looks: auto}                # PDF Eq. 2-3; looks estimated from data when 'auto'
+  gauss_sigma: 1.0                             # PDF Sec. 3.3, 3x3 Gaussian on change rasters
+  otsu: {floor_sar_db: auto, floor_lum: auto, floor_k: 2.0}   # tau_floor (PDF Sec. 3.4); auto = 2 x robust SD of the change image
+  morph: {open_size: 3, close_size: 5, min_area: 20}   # PDF Sec. 3.5
+  glcm: {levels: 32, distances: [1, 2], angles_deg: [0, 45, 90, 135], lum_range: auto}  # PDF Sec. 3.6
+
+model:
+  input_size: 160                 # Siamese RGB input. PDF used 224; native patches are ~70 px, 160 keeps CPU training feasible
+  change_size: 64                 # change-stack input size
+  epochs: 20
+  batch_size: 16
+  lr_backbone: 0.0001
+  lr_head: 0.001
+  weight_decay: 0.0001
+  freeze_until: layer3            # conv1..layer3 frozen (ImageNet features); layer4 + heads are trained
+  patience: 6
+  seeds: [0, 1, 2]
+  threads: 16
+  device: cpu                     # set to "auto" to train on the GPU once PyTorch can see it (needs a current NVIDIA driver)
+
+label_check:                      # Option B
+  hansen:
+    url: "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+    version: "GFC-2023-v1.11"
+    loss_years: [22]              # loss during 2022 = between T0 and T1
